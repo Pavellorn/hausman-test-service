@@ -1,0 +1,65 @@
+[project]
+name = "hausman-test-service"
+version = "0.1.0"
+description = "HTTP service for the Hausman specification test"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "dishka>=1.6,<2",
+    "fastapi>=0.116,<1",
+    "numpy>=2.0,<3",
+    "pydantic>=2.11,<3",
+    "scipy>=1.15,<2",
+    "uvicorn[standard]>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2,<3",
+    "mypy>=1.17,<2",
+    "pytest>=8.4,<10",
+    "pytest-cov>=6.2,<8",
+    "ruff>=0.12,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hausman_service"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config --cov=hausman_service --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    '\.\.\.',
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["A", "ARG", "ASYNC", "B", "C4", "E", "F", "I", "N", "PERF", "PIE", "PL", "PTH", "RUF", "SIM", "UP", "W"]
+ignore = ["PLR0913", "RUF002"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["ARG001", "PLR2004", "S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
