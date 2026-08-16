@@ -23,7 +23,7 @@ def test_interactor_aligns_different_parameter_order(valid_payload: dict[str, ob
     assert response.statistic == pytest.approx(3.5777777778)
     assert response.decision is HausmanDecision.FAIL_TO_REJECT_NULL
     assert response.coefficient_difference == pytest.approx({"const": 0.2, "experience": 0.5})
-    assert "not rejected" in response.interpretation
+    assert "не отклоняется" in response.interpretation
 
 
 def test_interactor_rejects_covariance_order_mismatch(valid_payload: dict[str, object]) -> None:

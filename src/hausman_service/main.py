@@ -26,10 +26,10 @@ def create_app(container: AsyncContainer | None = None) -> FastAPI:
     application = FastAPI(
         title="Hausman Test Service",
         version=__version__,
-    description=(
-        "Выполняет тест спецификации Хаусмана для предварительно рассчитанных "
-        "оценок с фиксированными и случайными эффектами."
-    ),
+        description=(
+            "Выполняет тест спецификации Хаусмана для предварительно рассчитанных "
+            "оценок с фиксированными и случайными эффектами."
+        ),
         lifespan=lifespan,
     )
     application.include_router(router)

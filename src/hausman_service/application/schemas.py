@@ -55,7 +55,10 @@ class HausmanTestResponse(ApplicationModel):
 
     test: str = "hausman"
     null_hypothesis: str = "Оценки случайных эффектов (RE) состоятельны."
-    alternative_hypothesis: str = "Оценки случайных эффектов (RE) несостоятельны; оценки фиксированных эффектов (FE) состоятельны."
+    alternative_hypothesis: str = (
+        "Оценки случайных эффектов (RE) несостоятельны; "
+        "оценки фиксированных эффектов (FE) состоятельны."
+    )
     statistic: FiniteFloat
     p_value: Annotated[FiniteFloat, Field(ge=0.0, le=1.0)]
     critical_value: FiniteFloat

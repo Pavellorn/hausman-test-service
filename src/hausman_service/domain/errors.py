@@ -49,7 +49,10 @@ class NonFiniteValueError(DomainValidationError):
     code = "non_finite_value"
 
     def __init__(self, field: str) -> None:
-        super().__init__("Все числовые значения должны быть конечными.", details={"field": field})
+        super().__init__(
+            "Все числовые значения должны быть конечными.",
+            details={"field": field},
+        )
 
 
 class CovarianceShapeError(DomainValidationError):
@@ -57,7 +60,8 @@ class CovarianceShapeError(DomainValidationError):
 
     def __init__(self, *, expected: int, rows: int, row_lengths: list[int]) -> None:
         super().__init__(
-            "Ковариационная матрица должна быть квадратной и соответствовать количеству параметров.",
+            "Ковариационная матрица должна быть квадратной "
+            "и соответствовать количеству параметров.",
             details={"expected_size": expected, "rows": rows, "row_lengths": row_lengths},
         )
 
